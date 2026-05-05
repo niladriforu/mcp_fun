@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "databricks-mcp"
+version = "0.1.0"
+description = "MCP server that sits on top of Databricks datasets, enabling customers to ask questions about their data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=1.23.0",
+    "databricks-sql-connector>=3.4.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.14.0",
+]
+
+[project.scripts]
+databricks-mcp = "databricks_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/databricks_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
